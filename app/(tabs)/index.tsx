@@ -1,98 +1,173 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { IconSymbol } from '@/components/ui/icon-symbol';
+import { useTabHistory } from '@/contexts/tab-history-context';
+import { Link, router } from 'expo-router';
 
 export default function HomeScreen() {
+  const { previousTab } = useTabHistory();
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+      headerHeight={0}
+    >
+      {previousTab && (
+        <Pressable onPress={() => router.replace(previousTab as any)} style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.8 }]}>
+          <IconSymbol name="chevron.left" size={20} color={styles.backIcon.color as string} />
+          <ThemedText style={styles.backText}>Atrás</ThemedText>
+        </Pressable>
+      )}
+      {/* Tarjetas de rutinas destacadas */}
+      <View style={{ gap: 12, marginBottom: 8 }}>
+        <RoutineCard
+          title="ABDOMINALES"
+          subtitle="Intermedio · 7 min · 62 kcal"
+          imageUri="https://i0.wp.com/www.muscleandfitness.com/wp-content/uploads/2019/01/Birds-Eye-Shot-of-Man-Doing-Crunches-On-Yoga-Mat.jpg?quality=86&strip=all"
+          href="/(tabs)/abs"
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
+        <RoutineCard
+          title="PECTORALES"
+          subtitle="Intermedio · 45 min · 220 kcal"
+          imageUri="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
+          href="/(tabs)/chest"
+        />
+        <RoutineCard
+          title="BÍCEPS"
+          subtitle="Principiante · 25 min · 120 kcal"
+          imageUri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT85XS0MBf4JI1SciP7Z9kIxh_q_R9bh2oXSxeji72aOCnAdF3a_3fQmsxi7_091idsb2g&usqp=CAU"
+          href="/(tabs)/biceps"
+        />
+      </View>
     </ParallaxScrollView>
   );
 }
 
+type RoutineCardProps = {
+  title: string;
+  subtitle: string;
+  imageUri: string;
+  href: '/(tabs)/abs' | '/(tabs)/chest' | '/(tabs)/biceps';
+};
+
+function RoutineCard({ title, subtitle, imageUri, href }: RoutineCardProps) {
+  return (
+    <Link href={href} asChild>
+      <Pressable style={({ pressed }) => [{ opacity: pressed ? 0.9 : 1 }] }>
+        <ImageBackground source={{ uri: imageUri }} style={styles.cardImage} imageStyle={styles.cardImageRadius}>
+          <View style={styles.cardOverlay} />
+          <View style={styles.cardContent}>
+            <ThemedText type="title" style={styles.cardTitle}>{title}</ThemedText>
+            <ThemedText style={styles.cardSubtitle}>{subtitle}</ThemedText>
+          </View>
+        </ImageBackground>
+      </Pressable>
+    </Link>
+  );
+}
+
 const styles = StyleSheet.create({
-  titleContainer: {
+  headerBlock: {
+    gap: 6,
+    marginBottom: 12,
+  },
+  muted: {
+    opacity: 0.7,
+  },
+  card: {
+    gap: 12,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(127,127,127,0.2)',
+    marginBottom: 16,
+  },
+  primaryBtn: {
+    marginTop: 4,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    backgroundColor: '#4f46e5',
+  },
+  primaryBtnText: {
+    color: 'white',
+    fontWeight: '600',
+  },
+  cardImage: {
+    height: 140,
+    width: '100%',
+    justifyContent: 'flex-end',
+  },
+  cardImageRadius: {
+    borderRadius: 12,
+  },
+  cardOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: 12,
+  },
+  cardContent: {
+    padding: 16,
+  },
+  cardTitle: {
+    color: 'white',
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+  cardSubtitle: {
+    marginTop: 4,
+    color: 'rgba(255,255,255,0.9)',
+  },
+  backBtn: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
+    gap: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    backgroundColor: 'rgba(79,70,229,0.1)',
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  backText: {
+    fontWeight: '600',
+    color: '#4f46e5',
+  },
+  backIcon: {
+    color: '#4f46e5',
+  },
+  quickGrid: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 16,
+  },
+  quickItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 16,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(127,127,127,0.2)',
+  },
+  quickEmoji: {
+    fontSize: 22,
+  },
+  quickLabel: {
+    fontWeight: '600',
+  },
+  
+  progressBarBg: {
+    height: 8,
+    borderRadius: 999,
+    backgroundColor: 'rgba(127,127,127,0.25)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    width: '35%',
+    height: '100%',
+    backgroundColor: '#4f46e5',
+    borderRadius: 999,
   },
 });

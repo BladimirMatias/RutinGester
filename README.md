@@ -42,6 +42,32 @@ To learn more about developing your project with Expo, look at the following res
 - [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
 - [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
+## Auth0 / Expo AuthSession Setup
+
+This project uses Auth0 with Expo AuthSession (Authorization Code + PKCE) on the login screen.
+
+1. In `app.json` set (already present):
+    ```jsonc
+    "extra": {
+       "EXPO_PUBLIC_AUTH0_DOMAIN": "YOUR_DOMAIN.auth0.com",
+       "EXPO_PUBLIC_AUTH0_CLIENT_ID": "YOUR_CLIENT_ID"
+    },
+    "scheme": "rutingester"
+    ```
+2. Auth0 Application (Regular Web App):
+    - Allowed Callback URLs:
+       - `rutingester://` (Expo Go / Dev)
+    - Allowed Logout URLs:
+       - `rutingester://`
+    - Allowed Web Origins (if using Universal Login):
+       - `https://YOUR_DOMAIN.auth0.com`
+3. (Optional native builds) Add platform specific schemes:
+    - iOS: ensure Bundle Identifier matches `com.rutingester` (already set) and add `com.rutingester://` to callbacks if needed.
+    - Android: package name `com.rutingester`; add `com.rutingester://` to callbacks if you later customize the scheme.
+4. If you change the scheme in `app.json`, update Allowed Callback / Logout URLs accordingly.
+
+Token exchange happens client-side; ID token is decoded for basic profile. Role selected in UI is local-only (consider a custom claim like `https://rutingester.app/role` in Auth0 Rules/Actions for persistence later).
+
 ## Join the community
 
 Join our community of developers creating universal apps.

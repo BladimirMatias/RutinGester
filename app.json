@@ -9,9 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rutingester"
     },
     "android": {
+      "package": "com.rutingester",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -39,10 +41,15 @@
           }
         }
       ]
+      // react-native-auth0 plugin removido: usamos expo-auth-session
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "EXPO_PUBLIC_AUTH0_DOMAIN": "dev-d1bxbkt2fu4ctqal.us.auth0.com",
+      "EXPO_PUBLIC_AUTH0_CLIENT_ID": "PwE6HOZCCtPR8AhhWITQV4u3yA15et9F"
     }
   }
 }
