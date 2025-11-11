@@ -4,7 +4,7 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { EXERCISES } from '@/constants/exercises';
 import { useRoutine } from '@/contexts/routine-context';
 import { router } from 'expo-router';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 const TEMPLATE_ABS = EXERCISES.filter(e => e.group === 'abs');
 
@@ -18,25 +18,27 @@ export default function AbsRoutineScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <Pressable onPress={() => router.replace('/(tabs)')} style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.8 }]}>
-        <IconSymbol name="chevron.left" size={20} color={styles.backIcon.color as string} />
-        <ThemedText style={styles.backText}>Inicio</ThemedText>
-      </Pressable>
-      <ThemedText type="title">Abdominales</ThemedText>
-      <ThemedText style={styles.paragraph}>Esta plantilla de abdominales incluye ejercicios básicos para activar el core. Puedes usarla como punto de partida y luego editar o quitar ejercicios según tu progreso.</ThemedText>
-      <ThemedText style={[styles.paragraph, { opacity: 0.8 }]}>Ejercicios incluidos inicialmente:</ThemedText>
-      <View style={styles.grid}>
-        {TEMPLATE_ABS.map(e => (
-          <View key={e.id} style={styles.exerciseCard}>
-            <Image source={{ uri: e.imageUri }} style={styles.thumbnail} />
-            <ThemedText style={styles.exerciseTitle}>{e.title}</ThemedText>
-          </View>
-        ))}
-      </View>
-      <Pressable onPress={handleUseTemplate} style={({ pressed }) => [styles.useButton, pressed && { opacity: 0.9 }]}>
-        <IconSymbol name="plus.circle.fill" size={22} color="#fff" />
-        <ThemedText style={styles.useButtonText}>Agregar plantilla a mis rutinas</ThemedText>
-      </Pressable>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <Pressable onPress={() => router.replace('/(tabs)')} style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.8 }]}>
+          <IconSymbol name="chevron.left" size={20} color={styles.backIcon.color as string} />
+          <ThemedText style={styles.backText}>Inicio</ThemedText>
+        </Pressable>
+        <ThemedText type="title">Abdominales</ThemedText>
+        <ThemedText style={styles.paragraph}>Esta plantilla de abdominales incluye ejercicios básicos para activar el core. Puedes usarla como punto de partida y luego editar o quitar ejercicios según tu progreso.</ThemedText>
+        <ThemedText style={[styles.paragraph, { opacity: 0.8 }]}>Ejercicios incluidos inicialmente:</ThemedText>
+        <View style={styles.grid}>
+          {TEMPLATE_ABS.map(e => (
+            <View key={e.id} style={styles.exerciseCard}>
+              <Image source={{ uri: e.imageUri }} style={styles.thumbnail} />
+              <ThemedText style={styles.exerciseTitle}>{e.title}</ThemedText>
+            </View>
+          ))}
+        </View>
+        <Pressable onPress={handleUseTemplate} style={({ pressed }) => [styles.useButton, pressed && { opacity: 0.9 }]}>
+          <IconSymbol name="plus.circle.fill" size={22} color="#fff" />
+          <ThemedText style={styles.useButtonText}>Agregar plantilla a mis rutinas</ThemedText>
+        </Pressable>
+      </ScrollView>
     </ThemedView>
   );
 }
@@ -44,8 +46,11 @@ export default function AbsRoutineScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollContent: {
     padding: 16,
     gap: 8,
+    paddingBottom: 24,
   },
   backBtn: {
     alignSelf: 'flex-start',

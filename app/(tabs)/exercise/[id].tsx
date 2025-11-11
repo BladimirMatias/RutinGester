@@ -2,13 +2,14 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { getExerciseById } from '@/constants/exercises';
+import type { ExerciseItem } from '@/contexts/routine-context';
 import { useRoutine } from '@/contexts/routine-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 
 export default function ExerciseDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, source } = useLocalSearchParams<{ id: string; source?: string }>();
   const info = getExerciseById(id);
   const { addToBuilder, builder } = useRoutine();
 
@@ -16,9 +17,13 @@ export default function ExerciseDetailScreen() {
 
   const handleAdd = () => {
     if (id && info && !alreadyAdded) {
-  addToBuilder({ id, title: info.title, group: info.group });
-      // después de agregar vuelve a la librería para seguir seleccionando
-      router.replace('/(tabs)/exercise-library');
+  addToBuilder({ id, title: info.title, group: info.group } as ExerciseItem);
+      // Navegar explícitamente a la librería si venimos desde allí; si no, ir a Mis Rutinas
+      if (source === 'library') {
+        router.replace('/(tabs)/exercise-library');
+      } else {
+        router.replace('/(tabs)/routines');
+      }
     }
   };
 
@@ -34,7 +39,16 @@ export default function ExerciseDetailScreen() {
   return (
     <ThemedView style={styles.container}>
       <View style={styles.headerRow}>
-        <Pressable onPress={() => router.replace('/(tabs)/exercise-library')} style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.7 }]}>
+        <Pressable
+          onPress={() => {
+            if (source === 'library') {
+              router.replace('/(tabs)/exercise-library');
+            } else {
+              router.replace('/(tabs)/routines');
+            }
+          }}
+          style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.7 }]}
+        >
           <IconSymbol name="chevron.left" size={22} color={styles.backIcon.color as string} />
           <ThemedText style={styles.backText}>Volver</ThemedText>
         </Pressable>

@@ -5,13 +5,16 @@ import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { TabHistoryProvider, TabPath, useTabHistory } from '@/contexts/tab-history-context';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useThemeMode } from '@/contexts/theme-context';
 
 function InnerTabLayout() {
-  const colorScheme = useColorScheme();
+  const { effectiveScheme } = useThemeMode();
   const pathname = usePathname();
   const { registerTabVisit } = useTabHistory();
-  const hideTabBar = pathname?.startsWith('/(tabs)/exercise') || pathname === '/(tabs)/exercise-library';
+  const hideTabBar =
+    pathname?.startsWith('/(tabs)/exercise') ||
+    pathname === '/(tabs)/exercise-library' ||
+    pathname?.startsWith('/(tabs)/routine/');
 
   // Registrar visitas a tabs principales
   useEffect(() => {
@@ -24,9 +27,12 @@ function InnerTabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: Colors[effectiveScheme].tint,
+        tabBarInactiveTintColor: Colors[effectiveScheme].tabIconDefault,
         headerShown: false,
-        tabBarStyle: hideTabBar ? { display: 'none' } : undefined,
+        tabBarStyle: hideTabBar
+          ? { display: 'none' }
+          : { backgroundColor: Colors[effectiveScheme].background, borderTopColor: Colors[effectiveScheme].tabIconDefault + '33' },
       }}>
       <Tabs.Screen
         name="index"
@@ -76,6 +82,24 @@ function InnerTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="glutes"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="quadriceps"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="calves"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="exercise-library"
         options={{
           href: null,
@@ -89,6 +113,18 @@ function InnerTabLayout() {
       />
       <Tabs.Screen
         name="routine/[id]"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="routine-exercise/[exerciseId]"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="routine-run/[id]"
         options={{
           href: null,
         }}

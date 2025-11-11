@@ -22,21 +22,39 @@ export default function HomeScreen() {
       <View style={{ gap: 12, marginBottom: 8 }}>
         <RoutineCard
           title="ABDOMINALES"
-          subtitle="Intermedio · 7 min · 62 kcal"
+          subtitle="Intermedio · 62 kcal"
           imageUri="https://i0.wp.com/www.muscleandfitness.com/wp-content/uploads/2019/01/Birds-Eye-Shot-of-Man-Doing-Crunches-On-Yoga-Mat.jpg?quality=86&strip=all"
           href="/(tabs)/abs"
         />
         <RoutineCard
           title="PECTORALES"
-          subtitle="Intermedio · 45 min · 220 kcal"
+          subtitle="Intermedio · 220 kcal"
           imageUri="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
           href="/(tabs)/chest"
         />
         <RoutineCard
           title="BÍCEPS"
-          subtitle="Principiante · 25 min · 120 kcal"
+          subtitle="Principiante · 120 kcal"
           imageUri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT85XS0MBf4JI1SciP7Z9kIxh_q_R9bh2oXSxeji72aOCnAdF3a_3fQmsxi7_091idsb2g&usqp=CAU"
           href="/(tabs)/biceps"
+        />
+        <RoutineCard
+          title="GLÚTEOS"
+          subtitle="Intermedio · 180 kcal"
+          imageUri="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1200&auto=format&fit=crop"
+          href="/(tabs)/glutes"
+        />
+        <RoutineCard
+          title="CUÁDRICEPS"
+          subtitle="Intermedio · 210 kcal"
+          imageUri="https://media.revistagq.com/photos/68b94e687908532b57e78f35/4:3/w_5056,h_3792,c_limit/1287874606"
+          href="/(tabs)/quadriceps"
+        />
+        <RoutineCard
+          title="GEMELOS"
+          subtitle="Principiante · 90 kcal"
+          imageUri="https://hips.hearstapps.com/hmg-prod/images/gemelos-mancuernas-1554202711.jpg"
+          href="/(tabs)/calves"
         />
       </View>
     </ParallaxScrollView>
@@ -47,7 +65,13 @@ type RoutineCardProps = {
   title: string;
   subtitle: string;
   imageUri: string;
-  href: '/(tabs)/abs' | '/(tabs)/chest' | '/(tabs)/biceps';
+  href:
+    | '/(tabs)/abs'
+    | '/(tabs)/chest'
+    | '/(tabs)/biceps'
+    | '/(tabs)/glutes'
+    | '/(tabs)/quadriceps'
+    | '/(tabs)/calves';
 };
 
 function RoutineCard({ title, subtitle, imageUri, href }: RoutineCardProps) {
