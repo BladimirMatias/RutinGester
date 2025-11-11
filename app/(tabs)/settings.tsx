@@ -138,6 +138,12 @@ export default function SettingsScreen() {
           {lastReportName && <ThemedText style={styles.generatedText}>Último: {lastReportName}</ThemedText>}
         </View>
       </ScrollView>
+      <ThemedText style={{ fontSize: 12, opacity: 0.7, textAlign: 'center', marginTop: 8 }}>
+        Desarrollado por matusauce y GabrielOsbando, Todos los derechos reservados 2025 (c)
+      </ThemedText>
+      <ThemedText style={{ fontSize: 12, opacity: 0.8, textAlign: 'center', marginTop: 6 }}>
+        Contacto: mp326246@gmail.com
+      </ThemedText>
     </ThemedView>
   );
 }

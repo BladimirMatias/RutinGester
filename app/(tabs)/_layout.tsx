@@ -53,6 +53,16 @@ function InnerTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="chat"
+        options={{
+          title: 'Chat',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="ellipsis.bubble.fill" color={color} />
+          ),
+          tabBarButton: HapticTab,
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
           title: 'Perfil',

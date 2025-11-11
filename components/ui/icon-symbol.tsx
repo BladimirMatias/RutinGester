@@ -24,6 +24,7 @@ const MAPPING = {
   'plus': 'add',
   'plus.circle.fill': 'add-circle',
   'gearshape.fill': 'settings',
+  'ellipsis.bubble.fill': 'chat',
 } as IconMapping;
 
 /**

@@ -49,7 +49,9 @@
     },
     "extra": {
       "EXPO_PUBLIC_AUTH0_DOMAIN": "dev-d1bxbkt2fu4ctqal.us.auth0.com",
-      "EXPO_PUBLIC_AUTH0_CLIENT_ID": "PwE6HOZCCtPR8AhhWITQV4u3yA15et9F"
+      "EXPO_PUBLIC_AUTH0_CLIENT_ID": "PwE6HOZCCtPR8AhhWITQV4u3yA15et9F",
+      // URL pública del Worker de IA (por ejemplo: https://tu-worker.tu-subdominio.workers.dev)
+  "EXPO_PUBLIC_AI_ENDPOINT": "https://rutinger-chat.mp326246.workers.dev"
     }
   }
 }

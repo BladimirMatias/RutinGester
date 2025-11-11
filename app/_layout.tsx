@@ -137,6 +137,16 @@ export default function RootLayout() {
           </Pressable>
         </View>
       )}
+      {/* Botón flotante de Chat - abajo a la izquierda */}
+      <View style={styles.chatFabContainer} pointerEvents="box-none">
+        <Pressable
+          onPress={() => router.replace('/(tabs)/chat')}
+          style={({ pressed }) => [styles.chatFabBtn, pressed && { opacity: 0.9 }]}
+          accessibilityLabel="Abrir chat"
+        >
+          <IconSymbol name={'bubble.left.and.bubble.right.fill'} size={20} color="#fff" />
+        </Pressable>
+      </View>
       </>
     );
   }
@@ -214,5 +224,25 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: '700',
     fontSize: 12,
+  },
+  chatFabContainer: {
+    position: 'absolute',
+    right: 16,
+    bottom: 90,
+    zIndex: 1000,
+    elevation: 1000,
+    pointerEvents: 'box-none',
+  },
+  chatFabBtn: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#22c55e',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
   },
 });

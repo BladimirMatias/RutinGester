@@ -57,6 +57,11 @@ export default function HomeScreen() {
           href="/(tabs)/calves"
         />
       </View>
+      <View style={{ marginTop: 16, alignItems: 'center', paddingBottom: 8 }}>
+        <ThemedText style={{ fontSize: 12, opacity: 0.7, textAlign: 'center' }}>
+          Desarrollado por matusauce y GabrielOsbando, Todos los derechos reservados 2025 (c)
+        </ThemedText>
+      </View>
     </ParallaxScrollView>
   );
 }
